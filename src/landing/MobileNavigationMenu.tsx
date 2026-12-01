@@ -1,6 +1,6 @@
 import appStoreIcon from '../assets/app-store.svg'
 import googlePlayIcon from '../assets/google-play.svg'
-import { GOOGLE_PLAY_URL, navigationItems } from './data'
+import { APP_STORE_URL, GOOGLE_PLAY_URL, navigationItems } from './data'
 
 type MobileNavigationMenuProps = {
   id: string
@@ -41,15 +41,20 @@ export function MobileNavigationMenu({
             Google Play
           </span>
         </a>
-        <span className="store-btn app-store-disabled" aria-disabled="true">
+        <a
+          className="store-btn"
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span className="store-icon">
             <img src={appStoreIcon} alt="" />
           </span>
           <span className="store-label">
-            <small>출시 예정</small>
+            <small>다운로드</small>
             App Store
           </span>
-        </span>
+        </a>
       </div>
     </div>
   )

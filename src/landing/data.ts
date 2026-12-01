@@ -1,6 +1,8 @@
 export const GOOGLE_PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.arakene.fillsa'
 
+export const APP_STORE_URL = 'https://apps.apple.com/kr/app/id6792429569'
+
 export interface NavigationItem {
   label: string
   href: string

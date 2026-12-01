@@ -13,6 +13,7 @@ import renewalWrite from '../assets/landing/renewal-write.png'
 import { theme } from '../theme/tokens'
 import { landingCssVariables } from './cssVariables'
 import {
+  APP_STORE_URL,
   GOOGLE_PLAY_URL,
   howSteps,
   navigationItems,
@@ -273,12 +274,14 @@ export function LandingPage() {
           AI와 함께 나만의 생각으로 발전시켜 보세요.
         </p>
         <div className="hero-actions">
-          <div className="hero-store-stack">
-            <ExternalLink href={GOOGLE_PLAY_URL} className="btn-primary">
-              ▶ Google Play
-            </ExternalLink>
-            <p>iOS 출시 예정</p>
-          </div>
+          <ExternalLink href={GOOGLE_PLAY_URL} className="btn-primary">
+            <img src={googlePlayIcon} alt="" width="18" height="18" />
+            Google Play
+          </ExternalLink>
+          <ExternalLink href={APP_STORE_URL} className="btn-primary">
+            <img src={appStoreIcon} alt="" width="18" height="18" />
+            App Store
+          </ExternalLink>
         </div>
 
         <div className="phone-showcase fade-up" aria-label="리뉴얼 앱 화면 모션 미리보기">
@@ -503,17 +506,16 @@ export function LandingPage() {
                 Google Play
               </span>
             </ExternalLink>
-            <a href="#" className="store-btn app-store-disabled" aria-disabled="true">
+            <ExternalLink href={APP_STORE_URL} className="store-btn">
               <span className="store-icon">
                 <img src={appStoreIcon} alt="" />
               </span>
               <span className="store-label">
-                <small>출시 예정</small>
+                <small>다운로드</small>
                 App Store
               </span>
-            </a>
+            </ExternalLink>
           </div>
-          <p className="download-note fade-up">Android 제공 · iOS 출시 예정</p>
         </div>
       </section>
 
