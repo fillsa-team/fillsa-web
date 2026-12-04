@@ -10,6 +10,7 @@ export interface RouteMeta {
   path: string
   title: string
   description: string
+  shareImagePath?: string
   jsonLd?: object[]
 }
 
@@ -62,6 +63,7 @@ export const routes: RouteMeta[] = [
     path: '/',
     title: '필사 - 하루 한 문장, 나만의 기록 | 명언 필사 앱 Fillsa',
     description: '하루 한 문장, 생각을 남기고 감정을 정리해요. 좋아하는 문장을 필사하고 AI와 함께 나만의 생각으로 발전시켜 보세요.',
+    shareImagePath: '/og/fillsa-home-og.png',
     jsonLd: [websiteJsonLd, softwareApplicationJsonLd],
   },
   {

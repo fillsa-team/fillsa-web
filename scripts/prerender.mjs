@@ -87,6 +87,20 @@ function applyMeta(template, route, siteUrl) {
     `<meta name="twitter:description" content="${description}" />`,
   )
 
+  if (route.shareImagePath) {
+    const imageUrl = escapeHtml(`${siteUrl}${route.shareImagePath}`)
+    html = replaceOrInsert(
+      html,
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image" content="${imageUrl}" />`,
+    )
+    html = replaceOrInsert(
+      html,
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:image" content="${imageUrl}" />`,
+    )
+  }
+
   const jsonLdBlocks = (route.jsonLd ?? [])
     .map((entry) => `<script type="application/ld+json">${escapeJsonLdForScript(entry)}</script>`)
     .join('\n  ')
